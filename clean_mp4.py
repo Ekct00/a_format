@@ -27,11 +27,11 @@ TLDS = ("com|net|org|la|me|xyz|cc|tv|info|icu|life|top|vip|club|site|"
 # 域名标签不允许带连字符，否则 SONE-576-uncensored-nyap2p.com 会被当成一个大域名
 DOMAIN = rf"(?:www\.)?(?:[a-z0-9]{{1,20}}\.)+(?:{TLDS})"
 
-# www.98T.la@SONE-689 / 489155.com@ABF-408
+# www.xxx.la@abc-689 / 489155.com@abc-408
 RE_AT_PREFIX = re.compile(rf"^{DOMAIN}@+", re.I)
-# 【www.xxx.com】SONE-689 / [489155.com]ABF-408
+# 【www.xxx.com】SONE-689 / [xxx.com]abc-408
 RE_BRACKET_AD = re.compile(rf"^[\[\(（【]\s*{DOMAIN}\s*[\]\)）】]+", re.I)
-# EBWH-150-uncensored-nyap2p.com / SONE-689_www.98t.la
+# abc-150-uncensored-nyap2p.com / abc-689_www.98t.la
 RE_INNER_DOMAIN = re.compile(rf"[-_. ]{{1,4}}{DOMAIN}(?=$|[-_.  ])", re.I)
 
 # ------------------------------------------------------- 可选：站点水印标签
@@ -41,7 +41,7 @@ TAG_WORDS = (r"(?:uncensored|decensored|restored|repack|leak(?:ed)?|"
 RE_TAIL_WORD = re.compile(rf"[-_. ]{{1,4}}{TAG_WORDS}$", re.I)
 # 常见的单字母/双字母后缀：-C、-UC、_U、-LE
 RE_TAIL_SHORT = re.compile(r"[-_. ]{1,4}(?:UC|CH|LE|C|U)$")
-# 番号直接粘着的版本：DLDSS-561UC
+# abc-561UC
 RE_TAIL_GLUED = re.compile(r"(?<=\d)(?:UC|CH)$")
 
 RE_MULTI_SEP = re.compile(r"(?<=\S)[ _]{2,}(?=\S)")
@@ -67,7 +67,7 @@ def clean_stem(stem: str, *, strip_tags: bool = False,
         changed = True
         name = name.lstrip(" _-+")
 
-    # 2) 去掉夹在名字里的域名残渣（如 -uncensored-nyap2p.com）
+    # 2) 去掉夹在名字里的域名残渣（如 -uncensored-xxx.com）
     stripped = RE_INNER_DOMAIN.sub("", name)
     if stripped != name:
         changed = True
