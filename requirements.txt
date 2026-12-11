@@ -1,0 +1,12 @@
+# 本项目只用到 Python 标准库：ctypes / argparse / csv / re / sys / time / pathlib
+# 因此没有任何第三方依赖，执行 `pip install -r requirements.txt` 不会有额外安装。
+#
+# 要求：
+#   - Python >= 3.9（Windows，需 64 位解释器以加载 Everything64.dll）
+#   - Everything 客户端需在后台运行（提供文件索引与 IPC 服务）
+#   - sdk/sdk/dll/Everything64.dll 需存在；缺失时从下面地址下载解压：
+#     https://www.voidtools.com/Everything-SDK.zip
+#
+# 运行示例：
+#   python clean_mp4.py --path "E:\迅雷下载" --min-size 800M
+#   python clean_mp4.py --path "E:\迅雷下载" --min-size 800M --apply

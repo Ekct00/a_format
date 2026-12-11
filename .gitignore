@@ -1,0 +1,38 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# ---------- 运行产物 ----------
+# 重命名明细日志（含本机绝对路径，不入库）
+rename_log.csv
+*.log
+
+# ---------- 编辑器 / 工具 ----------
+.idea/
+.vscode/
+.qoder/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Everything SDK ----------
+# 运行只需要 sdk/sdk/dll/Everything64.dll，其余示例/源码/头文件体积大且与本工具无关
+sdk/*.zip
+sdk/sdk/example/
+sdk/sdk/src/
+sdk/sdk/vs/
+sdk/sdk/lib/
+sdk/sdk/include/
+sdk/sdk/ipc/
