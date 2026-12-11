@@ -24,14 +24,14 @@ from everything_sdk import Everything, EverythingError
 # 只关心“像域名”的片段，避免把番号里的连字符误判为网址
 TLDS = ("com|net|org|la|me|xyz|cc|tv|info|icu|life|top|vip|club|site|"
         "online|shop|app|cn|tw|jp|kr|hk|ru|io|sx|pw|biz|st|ws|us|uk|de|fr")
-# 域名标签不允许带连字符，否则 SONE-576-uncensored-nyap2p.com 会被当成一个大域名
+# 域名标签不允许带连字符，否则 abc-576-uncensored-nyap2p.com 会被当成一个大域名
 DOMAIN = rf"(?:www\.)?(?:[a-z0-9]{{1,20}}\.)+(?:{TLDS})"
 
-# www.xxx.la@abc-689 / 489155.com@abc-408
+# www.xxx.la@abc-689 / xxx.com@abc-408
 RE_AT_PREFIX = re.compile(rf"^{DOMAIN}@+", re.I)
-# 【www.xxx.com】SONE-689 / [xxx.com]abc-408
+# 【www.xxx.com】abc-689 / [xxx.com]abc-408
 RE_BRACKET_AD = re.compile(rf"^[\[\(（【]\s*{DOMAIN}\s*[\]\)）】]+", re.I)
-# abc-150-uncensored-nyap2p.com / abc-689_www.98t.la
+# abc-150-uncensored-nyap2p.com / abc-689_www.xxx.la
 RE_INNER_DOMAIN = re.compile(rf"[-_. ]{{1,4}}{DOMAIN}(?=$|[-_.  ])", re.I)
 
 # ------------------------------------------------------- 可选：站点水印标签
