@@ -3,10 +3,9 @@
 借 Everything 的文件索引秒级找出视频，把文件名里的广告网址剥掉，只留干净番号。
 
 ```
-www.98T.la@SONE-689_restored_LTX.mp4   ->  SONE-689_restored_LTX.mp4
-489155.com@VDD-209-U.mp4               ->  VDD-209-U.mp4
-EBWH-150-uncensored-nyap2p.com.mp4     ->  EBWH-150-uncensored.mp4
-【mtcang.net】视频3.mp4                 ->  视频3.mp4
+www.xxx.la@abc-689_restored_LTX.mp4   ->  abc-689_restored_LTX.mp4
+xxx.com@abc-209-U.mp4               ->  abc-209-U.mp4
+abc-150-uncensored-xxx.com.mp4     ->  abc-150-uncensored.mp4
 ```
 
 ## 原理
@@ -86,9 +85,9 @@ rename_log.csv        改名明细，直接运行后生成
 
 1. 开头广告前缀：`域名@`、`[域名]`、`【域名】`，可多层叠加，循环剥离
 2. 名字中残留的域名：`-xxx.com`、`_www.xxx.cc` 等
-3. 域名只认 TLD 白名单（com / la / me / xyz / cc / tv / life …），且标签内不允许连字符——否则 `SONE-576-uncensored-nyap2p.com` 这种会被整体误判成域名，删成 `SONE`（已修复并验证）
+3. 域名只认 TLD 白名单（com / la / me / xyz / cc / tv / life …），且标签内不允许连字符——否则 `abc-576-xxx.com` 这种会被整体误判成域名，删成 `abc`（已修复并验证）
 
-加 `--strip-tags` 后才继续删尾部水印：`uncensored` / `restored` / `ltx` / `wm` / `1080p` / `h265` 等词，以及 `-C` `-UC` `-U` `-LE` 短标签和粘连写法（`DLDSS-561UC`）。
+加 `--strip-tags` 后才继续删尾部水印：`uncensored` / `restored` / `ltx` / `wm` / `1080p` / `h265` 等词，以及 `-C` `-UC` `-U` `-LE` 短标签和粘连写法（`abc-561UC`）。
 
 未被替换的文件名原样返回，所以 `S03E01 .mp4` 这类尾部空格不会因为一次扫网址被顺带改动。
 
