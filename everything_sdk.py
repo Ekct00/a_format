@@ -6,9 +6,11 @@ DLL 取自 Everything SDK：https://www.voidtools.com/Everything-SDK.zip
 from __future__ import annotations
 
 import ctypes
+import sys
 from pathlib import Path
 
-DEFAULT_DLL = Path(__file__).with_name("sdk") / "sdk" / "dll" / "Everything64.dll"
+_RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+DEFAULT_DLL = _RESOURCE_DIR / "sdk" / "sdk" / "dll" / "Everything64.dll"
 
 # Everything_Query / 请求标志，见 include/Everything.h
 EVERYTHING_REQUEST_FILE_NAME = 0x00000001

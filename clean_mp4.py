@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from everything_sdk import Everything, EverythingError
+from everything_sdk import DEFAULT_DLL, Everything, EverythingError
 
 # ---------------------------------------------------------------- 网址相关规则
 
@@ -151,13 +151,16 @@ def main() -> int:
                         help="额外去掉 LTX / restored / uncensored / -C / -UC 等水印标签")
     parser.add_argument("--tidy-space", action="store_true",
                         help="顺手修掉文件名尾部空格、多余空格（默认不动无关文件）")
-    parser.add_argument("--apply", action="store_true", help="真正执行重命名（默认仅预览）")
+    parser.add_argument("--apply", action="store_true",
+                        help="真正执行重命名；EXE 无参数启动时自动启用")
     parser.add_argument("--number-on-conflict", action="store_true",
                         help="目标文件已存在时自动加 (2)(3) 序号，默认跳过")
-    parser.add_argument("--dll", default=str(Path(__file__).with_name("sdk") /
-                                             "sdk" / "dll" / "Everything64.dll"),
+    parser.add_argument("--dll", default=str(DEFAULT_DLL),
                         help="Everything64.dll 路径")
-    args = parser.parse_args()
+    argv = sys.argv[1:]
+    if getattr(sys, "frozen", False) and not argv:
+        argv = ["--apply"]
+    args = parser.parse_args(argv)
 
     try:
         ev = Everything(args.dll)
@@ -214,7 +217,10 @@ def main() -> int:
         print("\n没有需要改名的文件。")
         return 0
 
-    log_path = Path(__file__).with_name("rename_log.csv")
+    app_dir = (Path(sys.executable).resolve().parent
+               if getattr(sys, "frozen", False)
+               else Path(__file__).resolve().parent)
+    log_path = app_dir / "rename_log.csv"
     errors = 0
     done = 0
     with log_path.open("a", newline="", encoding="utf-8-sig") as fh:

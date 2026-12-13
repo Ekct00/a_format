@@ -51,6 +51,14 @@ rename_log.csv        改名明细，直接运行后生成
 .\venv\Scripts\python.exe clean_mp4.py --apply
 ```
 
+### EXE 版
+
+打包产物为 `dist\clean_mp4.exe`，无需安装 Python，`Everything64.dll` 已内置，但仍需保持 Everything 客户端在后台运行。
+
+- **无参数双击 exe 等价于 `python clean_mp4.py --apply`，会直接改名。**
+- 在终端传入参数时不会自动补 `--apply`，例如 `dist\clean_mp4.exe --path * --min-size 0` 仍为预览。
+- `rename_log.csv` 写在 exe 所在目录，而不是临时解压目录。
+
 ### 参数
 
 | 参数 | 默认 | 说明 |
@@ -114,4 +122,4 @@ Import-Csv rename_log.csv -Header Time,Old,New | ForEach-Object {
 ## 说明
 
 - 默认跳过回收站、`Windows`、`Program Files`、`AppData` 等系统目录，避免误改系统文件
-- 改名不可逆（除按日志还原），所以默认永远是预览模式
+- 改名不可逆（除按日志还原），所以 Python 脚本默认永远是预览模式；EXE 无参数双击会直接执行改名
